@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% load static %} 
+
+{% block content %}
+
+<body class="premium-login-body">
+
+  <!-- Background Animated Blobs -->
+  <div class="bg-blob blob-1"></div>
+  <div class="bg-blob blob-2"></div>
+  <div class="bg-blob blob-3"></div>
+
+  <div class="premium-login-wrapper">
+    <div class="glass-card">
+      <div class="login-header-logo">
+        <a href="{% url 'login' %}"><b>STUDENT</b> Portal</a>
+        <p>Sign in to Student Management System</p>
+      </div>
+
+      <form action="{% url 'doLogin' %}" method="POST" id="loginForm">
+        {% csrf_token %}
+        
+        <div class="premium-input-group">
+          <input type="email" placeholder="Email Address" name="email" required>
+          <span class="fas fa-envelope input-icon"></span>
+        </div>
+        
+        <div class="premium-input-group">
+          <input type="password" placeholder="Password" name="password" required>
+          <span class="fas fa-lock input-icon"></span>
+        </div>
+
+        <button type="submit" class="premium-btn-submit" id="btnSubmit">
+          <span id="btnText">Sign In</span>
+          <span id="btnSpinner" class="spinner-border spinner-border-sm" role="status" aria-hidden="true" style="display: none; margin-left: 5px; width: 1rem; height: 1rem;"></span>
+        </button>
+
+        {% comment %} Display Messages {% endcomment %}
+        {% if messages %}
+        <div style="margin-top: 15px;">
+          {% for message in messages %}
+            {% if message.tags == "error" %}
+              <div class="alert alert-danger alert-dismissible fade show" role="alert" style="margin-bottom: 0px; font-size: 0.9rem; padding: 0.75rem 1rem;">
+                {{ message }}
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close" style="color: #fff; opacity: 0.8;">
+                  <span aria-hidden="true">&times;</span>
+                </button>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+        {% endif %}
+      </form>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', function() {
+      var btn = document.getElementById('btnSubmit');
+      var btnText = document.getElementById('btnText');
+      var btnSpinner = document.getElementById('btnSpinner');
+      btn.disabled = true;
+      btnText.textContent = 'Verifying Account...';
+      btnSpinner.style.display = 'inline-block';
+    });
+  </script>
+</body>
+
+{% endblock %}
